@@ -1,4 +1,4 @@
-# Estúdio Voz & Violão
+# SulStudio
 
 Aplicação web local de prática musical para cantores e violonistas, construída com **Vite + React + TypeScript** e **100% Web Audio API nativa** (sem dependências externas de áudio e sem backend).
 
