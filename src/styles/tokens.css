@@ -1,0 +1,128 @@
+/*
+ * Sistema de design — aplicado com a skill design-taste-frontend (tasteskill 2.5.1).
+ *
+ * Linha 1 (tipo):  software (app de prática musical, sem backend)
+ * Linha 2 (deal):  paleta cool-grey-cobalt · tipografia geist (Geist + Geist Mono)
+ *                  · raio round · botões pill · marca stack
+ *   Por que a paleta serve: um afinador é um instrumento de medida. O fundo cinza-frio
+ *   deixa a leitura neutra e guarda a cor para o que importa: o estado da afinação
+ *   (verde, âmbar, vermelho) e uma única cor de ação (cobalto).
+ *
+ * Grade de cor: "dia" (claro, a do deal) e "noite" (escura, só permitida em software),
+ * escolhida no carregamento (prefers-color-scheme) ou por clique, nunca por rolagem.
+ * Nunca violeta ou lavanda (regra da casa).
+ */
+
+:root {
+  /* ---- paleta dealt (mantida como impressa por start.mjs) ---- */
+  --p-bg: #eef0f3;
+  --p-surface: #e2e5ea;
+  --p-ink: #0b0c0e;
+  --p-muted: #5d6470;
+  --p-action: #1f2de6;
+  --p-action-ink: #ffffff;
+  --p-inv-bg: #0b0c0e;
+  --p-inv-surface: #17181a;
+  --p-inv-ink: #eef0f3;
+  --p-inv-muted: #8e8f92;
+  --p-inv-action: #eef0f3;
+  --p-inv-action-ink: #0b0c0e;
+
+  /* ---- tipografia dealt ---- */
+  --font-display: 'Geist Variable', 'Geist', system-ui, sans-serif;
+  --font-text: 'Geist Variable', 'Geist', system-ui, sans-serif;
+  --font-mono: 'Geist Mono Variable', 'Geist Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas,
+    monospace;
+  --display-weight: 500;
+  --display-tracking: -0.035em;
+  --display-tracking-xl: -0.045em;
+
+  /* ---- escala de espaço (a única) ---- */
+  --s-1: 4px;
+  --s-2: 8px;
+  --s-3: 12px;
+  --s-4: 16px;
+  --s-5: 24px;
+  --s-6: 32px;
+  --s-7: 48px;
+  --s-8: 64px;
+
+  /* ---- escala de tipo (nada abaixo de 13px) ---- */
+  --t-label: 13px;
+  --t-small: 14px;
+  --t-body: 16px;
+  --t-card: 18px;
+  --t-h3: 18px;
+  --t-h2: clamp(24px, 0.8vw + 20px, 30px);
+  --t-brand: 20px;
+  --t-stat: clamp(26px, 0.9vw + 22px, 34px);
+  --t-readout: clamp(64px, 5vw + 40px, 104px);
+  --t-bpm: clamp(56px, 4vw + 36px, 88px);
+
+  /* ---- raio: família round ---- */
+  --r-sm: 10px;
+  --r-md: 16px;
+  --r-lg: 24px;
+  --r-btn: 999px;
+
+  /* ---- controles ---- */
+  --btn-h: 44px;
+  --btn-h-sm: 36px;
+  --nav-h: 64px;
+
+  /* ---- movimento (valores de motion.md) ---- */
+  --m-in: 150ms;
+  --m-out: 120ms;
+  --m-press: 90ms;
+  --m-slide: 240ms;
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --m-ease-io: cubic-bezier(0.65, 0, 0.35, 1);
+  --m-ease-enter: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ---- grade dia (padrão do deal) ---- */
+:root,
+:root[data-grade='day'] {
+  color-scheme: light;
+  --bg: var(--p-bg);
+  --surface: var(--p-surface);
+  --card: #f7f8fa;
+  --ink: var(--p-ink);
+  --ink-2: color-mix(in oklab, var(--p-ink) 82%, var(--p-bg));
+  --muted: var(--p-muted);
+  --action: var(--p-action);
+  --action-ink: var(--p-action-ink);
+
+  /* estado da afinação: verde, âmbar, vermelho, cada um 4.5:1 ou mais no fundo */
+  --ok: #116a32;
+  --warn: #874d00;
+  --off: #c4221c;
+}
+
+/* ---- grade noite (software pode ter página escura) ---- */
+:root[data-grade='night'] {
+  color-scheme: dark;
+  --bg: var(--p-inv-bg);
+  --surface: var(--p-inv-surface);
+  --card: #111214;
+  --ink: var(--p-inv-ink);
+  --ink-2: color-mix(in oklab, var(--p-inv-ink) 84%, var(--p-inv-bg));
+  --muted: var(--p-inv-muted);
+  --action: var(--p-inv-action);
+  --action-ink: var(--p-inv-action-ink);
+
+  --ok: #4ade80;
+  --warn: #fbbf24;
+  --off: #f87171;
+}
+
+:root {
+  --line: color-mix(in oklab, var(--ink) 11%, transparent);
+  --line-strong: color-mix(in oklab, var(--ink) 20%, transparent);
+  --tonal: color-mix(in oklab, var(--ink) 8%, var(--bg));
+  --tonal-hover: color-mix(in oklab, var(--ink) 14%, var(--bg));
+  --ok-soft: color-mix(in oklab, var(--ok) 14%, var(--bg));
+  --warn-soft: color-mix(in oklab, var(--warn) 16%, var(--bg));
+  --off-soft: color-mix(in oklab, var(--off) 14%, var(--bg));
+  --action-soft: color-mix(in oklab, var(--action) 12%, var(--bg));
+}
