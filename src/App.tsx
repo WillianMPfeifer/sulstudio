@@ -39,7 +39,7 @@ function ModulePanel({ id, activeModule, children }: ModulePanelProps) {
 }
 
 /**
- * Componente raiz do Estúdio Voz & Violão.
+ * Componente raiz do SulStudio.
  * @returns Interface completa da aplicação.
  */
 export function App() {

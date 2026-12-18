@@ -45,7 +45,7 @@ export function AudioHeader() {
         <div className="brand">
           <span className="mark" aria-hidden="true" />
           <h1 className="brand__name enter-mask">
-            <span>Estúdio Voz &amp; Violão</span>
+            <span>SulStudio</span>
           </h1>
         </div>
 
